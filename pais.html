@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b7a3e">
+<title>Sistema Hélio · Encarregados</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b7a3e'/%3E%3Ctext x='32' y='47' font-size='44' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EH%3C/text%3E%3C/svg%3E">
+<style>
+:root{--g:#0b7a3e;--on:#fff;--g2:#e4f4ea;--bg:#f4f9f5;--c:#fff;--t:#13241a;--m:#58695e;--b:#cfe0d5;--r:#d62828;--ok:#0b7a3e;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--g:#3ecf7a;--on:#06210f;--g2:#16301f;--bg:#0e1a12;--c:#16241b;--t:#e8f3ec;--m:#9db3a4;--b:#2a4032;--r:#ff6b6b;--ok:#3ecf7a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+header{background:var(--g);color:var(--on);display:flex;align-items:center;gap:8px;padding:12px}
+header h1{flex:1;margin:0;font-size:18px}
+main{padding:14px;max-width:640px;margin:0 auto}
+.lg{text-align:center;padding:40px 18px 20px;max-width:640px;margin:0 auto}
+.logo{width:124px;height:124px;margin:0 auto 16px;border-radius:30px;background:var(--c);color:var(--g);border:6px solid var(--g);font-size:88px;font-weight:800;line-height:1;display:grid;place-items:center}
+.lg h1{color:var(--g);font-size:28px;margin:0 0 4px}
+.m{color:var(--m)}.ok{color:var(--ok)}.bad{color:var(--r)}
+input{width:100%;padding:14px;margin:8px 0;border:2px solid var(--b);border-radius:12px;font-size:20px;text-align:center;background:var(--c);color:var(--t)}
+.b{display:block;width:100%;padding:16px;margin:10px 0;border:0;border-radius:14px;background:var(--g);color:var(--on);font-size:18px;font-weight:700;text-align:center}
+.b.o{background:transparent;border:2px solid var(--g);color:var(--g)}
+.b.s{display:inline-block;width:auto;padding:10px 14px;margin:0 6px 0 0;font-size:15px;position:relative;overflow:hidden}
+.b.s input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;padding:0}
+.bk{background:transparent;border:2px solid var(--on);color:var(--on);border-radius:10px;padding:6px 12px;font-size:15px}
+.card{background:var(--c);border:2px solid var(--b);border-radius:14px;padding:14px;margin:10px 0}
+.top{display:flex;gap:14px;align-items:center}
+.ph{width:96px;height:96px;border-radius:12px;object-fit:cover;background:var(--g2);display:grid;place-items:center;font-size:44px;flex:none}
+.al{border-radius:12px;padding:12px;margin:10px 0;font-weight:700;color:#fff;background:var(--r)}
+.al.ok{background:var(--ok);color:var(--on)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;min-width:540px;width:100%}
+th,td{border:1px solid var(--b);padding:7px 5px;text-align:center}th{background:var(--g2)}
+h3{margin:16px 0 6px}
+.tabs{display:flex;gap:6px;margin:12px 0;overflow-x:auto}
+.tab{flex:1;min-width:82px;padding:10px 6px;border:2px solid var(--g);border-radius:12px;background:transparent;color:var(--g);font-weight:700;font-size:14px}
+.tab.on{background:var(--g);color:var(--on)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--b)}
+.dbtn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:14px;margin:8px 0;border:2px solid var(--b);border-radius:14px;background:var(--c);color:var(--t);font-size:17px}
+.tp{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0}
+.dot{width:34px;height:34px;border-radius:50%;border:3px solid var(--b);padding:0}
+.dot.on{border-color:var(--t);transform:scale(1.18)}
+.ts{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--t);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:40;max-width:90%}
+@media print{header,.nop{display:none!important}body{background:#fff;color:#000}.card,th,td{border-color:#999}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const cfg={apiKey:"AIzaSyCS0nuV6D9DAF4emgiI1ZJnZ5McU5yFVgk",authDomain:"sistema-helio.firebaseapp.com",projectId:"sistema-helio",storageBucket:"sistema-helio.firebasestorage.app",messagingSenderId:"801242261988",appId:"1:801242261988:web:351b157c3a589b5d6efff1"};
+const VER='2026-12-17 · p14';
+const $=id=>document.getElementById(id),val=id=>($(id)?$(id).value:'').trim();
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null};
+let S=null,A=null,SID=LS('p_sid')||'',FOTO='',ON=false,EM='',SY=0,RDY=false,FID='',MSG='',UNL=false,NC=-1,MODO='codigo',LIG=false,PEND=0,VN='',VT='',VC='',TRIED=0,CF=null,CPN='',ND=0;
+try{A=JSON.parse(LS('p_cache')||'null')}catch(e){}
+if(A&&A.id===SID)NC=(A.nt||[]).length;else A=null;
+const TN=['Primeiro trimestre','Segundo trimestre','Terceiro trimestre'];
+const hs=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return String(h)};
+const tt=m=>{const d=document.createElement('div');d.className='ts';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
+const nf=g=>{if(!g||g.av===''||g.pr===''||g.comp===''||g.av==null||g.pr==null||g.comp==null)return null;return Math.round((+g.av+ +g.pr+ +g.comp)/3*10)/10};
+const TS=(a,t)=>t==1?(a.notas||{}):(a['n'+t]||{});
+const MG=a=>{const v=[];Object.keys(Object.assign({},a.notas,a.n2,a.n3)).forEach(d=>{const L=[1,2,3].map(t=>nf(TS(a,t)[d]));if(L.every(x=>x!=null))v.push(L.reduce((s,x)=>s+x,0)/3)});return v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length*10)/10:null};
+const F2=ts=>new Date(ts).toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const NZ=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const P9=s=>String(s||'').replace(/\D/g,'').slice(-9);
+function achar(nome,tel){const w=NZ(nome).split(' ').filter(Boolean),q=P9(tel);if(!w.length||q.length<9)return{e:'Escreve o nome do teu filho e o WhatsApp do professor (9 números).'};
+const prof=[{n:'Administrador',w:S.aw||''}].concat((S.pf||[]).map(x=>({n:x.n,w:x.w||''}))).filter(x=>P9(x.w).length===9);
+const pr=prof.find(x=>P9(x.w)===q);
+const L=pr?(S.alunos||[]):(S.alunos||[]).filter(a=>a.wa&&P9(a.wa)===q);
+const M=L.filter(a=>{const n=NZ(a.nome).split(' ');return w.every(x=>n.includes(x))});
+if(M.length===1)return{a:M[0],p:pr?pr.n:''};if(M.length>1)return{e:'Há mais de um aluno assim. Escreve o nome completo.'};
+return{e:'Não encontrei. Confere o nome do teu filho (não o do professor) e o número do professor.'}}
+const TEMAS=[['Verde escuro','#3ecf7a','#06210f','#16301f','#0e1a12','#16241b','#e8f3ec','#9db3a4','#2a4032','#ff6b6b','d'],['Verde claro','#0b7a3e','#ffffff','#e4f4ea','#f4f9f5','#ffffff','#13241a','#58695e','#cfe0d5','#d62828','l'],['Azul escuro','#4da3ff','#04162b','#15233a','#0b1220','#121c2e','#e6eefb','#9bb0cf','#25354f','#ff6b6b','d'],['Azul claro','#1565c0','#ffffff','#e3eefb','#f2f7fd','#ffffff','#10233b','#566a84','#cddbed','#d62828','l'],['Roxo escuro','#b78cff','#1a0b33','#2a1d44','#140d22','#1d1330','#efe8fb','#b3a3d1','#3a2a5a','#ff6b6b','d'],['Roxo claro','#6a1b9a','#ffffff','#efe3f8','#f7f2fb','#ffffff','#24123a','#6b5a80','#e0d2ee','#d62828','l'],['Laranja','#ff9a3d','#2b1500','#33220f','#1c1208','#261a0e','#fbefe3','#c9ae92','#4a3520','#ff6b6b','d'],['Vermelho','#c62828','#ffffff','#fbe4e4','#fdf3f3','#ffffff','#2a1212','#7a5555','#efd0d0','#b71c1c','l'],['Rosa','#e91e8c','#ffffff','#fde0ee','#fff1f7','#ffffff','#331022','#85586f','#f3cfe1','#c2185b','l'],['Turquesa','#2dd4bf','#032622','#123532','#0a1b1a','#102726','#e3f6f4','#96c0bc','#1f4543','#ff6b6b','d'],['Dourado','#b7791f','#ffffff','#f6ecd0','#fbf6ea','#ffffff','#2e2410','#7d6b45','#eadcb8','#d62828','l'],['Preto','#e0e0e0','#000000','#1a1a1a','#000000','#111111','#f2f2f2','#a0a0a0','#2a2a2a','#ff6b6b','d']];
+let TIDX=+(LS('p_tema')||0);if(!(TIDX>=0&&TIDX<12))TIDX=0;
+function setTema(i){TIDX=i;const T=TEMAS[i],st=document.documentElement.style;['--g','--on','--g2','--bg','--c','--t','--m','--b','--r'].forEach((k,j)=>st.setProperty(k,T[j+1]));st.setProperty('--ok',T[1]);st.setProperty('color-scheme',T[10]==='d'?'dark':'light');LS('p_tema',String(i));const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',T[1])}
+setTema(TIDX);
+const TP=()=>'<div class="tp">'+TEMAS.map((t,i)=>'<button class="dot'+(i===TIDX?' on':'')+'" data-a="tema" data-id="'+i+'" style="background:'+t[1]+'" title="'+t[0]+'" aria-label="'+t[0]+'"></button>').join('')+'</div>';
+const NOVID=[{v:'2026-12-17 · p14',d:'17/12/2026',t:['O quadro mostra TODAS as disciplinas da escola, mesmo as que ainda não têm notas.','Termo de responsabilidade nas regras do início, com a data em que aceitaste.']},{v:'2026-12-16 · p13',d:'16/12/2026',t:['Quando não liga, diz a razão e o que fazer.']},{v:'2026-12-14 · p12',d:'14/12/2026',t:['Quadro mais amplo: um só código, lista de disciplinas (podes escrever para procurar) e o quadro de cada disciplina.','Nova pasta "Sobre o meu filho": avaliação, faltas e comportamento de todas as disciplinas de uma vez, por trimestre ou no ano.','Datas das faltas e dos tempos, pontos da avaliação diária e temas das aulas em cada disciplina.']},{v:'2026-12-13 · p11',d:'13/12/2026',t:['Ecrãs mais claros: o código da escola e o teu código secreto são diferentes.','Regras e direitos no início, para aceitar tudo de uma vez.']},{v:'2026-12-11 · p9',d:'11/12/2026',t:['Ligação ao servidor muito mais leve: funciona melhor com internet lenta.','Entras com o código que a escola te envia por WhatsApp.']},{v:'2026-12-10 · p8',d:'10/12/2026',t:['12 cores à escolha.','Aviso quando o site é atualizado, com pasta de Novidades.','Mais segurança: bloqueio depois de erros e bloqueio automático do quadro.']},{v:'2026-12-06 · p7',d:'06/12/2026',t:['Já liga ao servidor.']}];
+let NEWV=false;{const o=LS('p_ver');if(o!==VER){if(o)NEWV=true;LS('p_ver',VER);let u=[];try{u=JSON.parse(LS('p_upd')||'[]')}catch(e){}u.unshift({ts:Date.now(),v:VER});LS('p_upd',JSON.stringify(u.slice(0,30)))}}
+if(NEWV)setTimeout(()=>{tt('🔔 Site atualizado: versão '+VER);try{if(window.Notification&&Notification.permission==='granted')new Notification('Sistema Hélio',{body:'Site atualizado para a versão '+VER})}catch(e){}},700);
+const NOVB=()=>'<div class="al ok">🔔 Site atualizado para a versão '+VER+'</div>';
+const NOVC=()=>{let u=[];try{u=JSON.parse(LS('p_upd')||'[]')}catch(e){}return '<div class="card nop"><b>📰 Novidades</b><div class="m">Versão '+VER+'</div>'+NOVID.map(x=>'<div style="margin-top:8px"><b>'+esc(x.v)+'</b> <span class="m">'+esc(x.d)+'</span>'+x.t.map(y=>'<div>• '+esc(y)+'</div>').join('')+'</div>').join('')+(u.length?'<div class="m" style="margin-top:8px">Atualizado neste telemóvel: '+u.slice(0,3).map(x=>esc(F2(x.ts))+' (v '+esc(x.v)+')').join(' · ')+'</div>':'')+'</div>'};
+const LKG=()=>{try{const o=JSON.parse(LS('p_f')||'{}');return Math.max(0,Math.ceil(((o.u||0)-Date.now())/1000))}catch(e){return 0}};
+const LKF=()=>{let o={};try{o=JSON.parse(LS('p_f')||'{}')}catch(e){}o.n=(o.n||0)+1;if(o.n>=5)o.u=Date.now()+Math.min(900,60*Math.pow(2,Math.floor(o.n/5)-1))*1000;LS('p_f',JSON.stringify(o))};
+const LKO=()=>LS('p_f','{}');
+let LA=Date.now();
+['click','input','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,()=>{LA=Date.now()},true));
+setInterval(()=>{if(UNL&&Date.now()-LA>5*60000){UNL=false;LA=Date.now();R()}},30000);
+const status=()=>(!SID&&!TRIED&&!ON)?'📶 Precisas dos dados móveis ou do Wi-Fi ligados.':ON?'✅ Ligado':LIG?'⏳ A ligar ao servidor... (com internet lenta pode demorar)':'⚠️ Sem ligação'+(EM?' ('+EM+')':'');
+const capa=t=>'<div class="logo">H</div><h1>SISTEMA HÉLIO</h1><p class="m">'+t+'</p>';
+const rodf=()=>(NEWV?'<p class="ok" style="font-weight:700">🔔 Site atualizado para a versão '+VER+'</p>':'')+TP()+'<p class="m" style="font-size:12px">Versão '+VER+'</p>';
+const TVER='t2';
+function termos(){return '<div class="lg" style="text-align:left"><div class="logo">H</div><h1 style="text-align:center">Regras e direitos</h1><div class="card"><p><b>🔒 Os teus dados:</b> notas, faltas, fotos e códigos ficam guardados na conta Google do dono do sistema (Firebase). Só vê quem a escola autoriza.</p><p><b>👨‍👩‍👧 Os teus direitos:</b> o encarregado pode ver as notas, as faltas e a foto do seu filho, pedir correções e pedir que a foto seja apagada. Fala com a escola.</p><p><b>📷 Câmara e galeria:</b> usadas só para a foto do aluno.</p><p><b>🔔 Avisos:</b> notas, faltas e novidades aparecem com o site aberto.</p><p><b>📲 WhatsApp:</b> o professor pode enviar notas e códigos ao encarregado. O envio só sai quando alguém toca em enviar.</p><p><b>🔴 Reprovações:</b> depois de decididas, todos os professores veem. Só o administrador pode desfazer.</p><p><b>🔑 Códigos:</b> são pessoais, não os partilhes. Erros seguidos bloqueiam a entrada, e o site sai sozinho se ficar parado.</p><p><b>📶 Internet:</b> as novidades só chegam com dados móveis ou Wi-Fi. Sem internet, o que fizeres fica no telemóvel e segue depois.</p><p><b>📝 Termo de responsabilidade:</b> ao tocar em «Aceito tudo e permito», declaro que: sou o encarregado de educação deste aluno; guardo o meu código secreto e não o partilho; a informação que vejo é confidencial e não a divulgo; e autorizo o uso da foto do meu filho que envio, só para este sistema.</p><p><b>✅ Uso:</b> só para fins escolares.</p></div>'+TP()+'<button class="b" data-a="acc">Aceito tudo e permito</button></div>'}
+function conectar(){const lb=t=>'<div class="m" style="text-align:left;margin-top:8px">'+t+'</div>';return '<div class="lg">'+capa('Conectar ao teu filho')+'<p class="m">'+status()+'</p>'+(MODO==='nome'?'<p class="m" style="font-size:15px">Escreve o nome do teu filho e o número de WhatsApp de um professor da escola.</p>'+lb('1. Nome do teu filho')+'<input id="cn" style="font-size:18px" placeholder="Ex: Ngola Daniel" value="'+esc(VN)+'">'+lb('2. WhatsApp do professor')+'<input id="ct" type="tel" inputmode="numeric" style="font-size:18px" placeholder="Ex: 923 123 456" value="'+esc(VT)+'">':'<p class="m" style="font-size:15px">A escola envia-te um código por WhatsApp. Escreve-o aqui.</p>'+lb('Código que a escola te enviou')+'<input id="cd" type="password" inputmode="numeric" placeholder="Código" value="'+esc(VC)+'">')+'<p class="bad" style="font-weight:700">'+esc(MSG)+'</p><button class="b" data-a="con">Conectar</button><button class="b o" data-a="modo">'+(MODO==='nome'?'Tenho um código da escola':'Conectar com o nome e o WhatsApp do professor')+'</button>'+(!ON&&!LIG?'<button class="b o" data-a="re">🔄 Tentar ligar outra vez</button>':'')+'<p><a href="teste.html" style="color:var(--g)">🔧 Testar a ligação</a></p>'+rodf()+'</div>'}
+function confirmar(){return '<div class="lg">'+capa('É este o teu filho?')+'<div class="card" style="text-align:left"><b style="font-size:20px">'+esc(CF.nome)+'</b><div>Turma: '+esc(CF.turma)+'</div><div>Sala: '+esc(CF.sala)+'</div>'+(CPN?'<div class="m">Professor: '+esc(CPN)+'</div>':'')+'</div><button class="b" data-a="sim">Sim, é o meu filho</button><button class="b o" data-a="nao">Não, voltar</button></div>'}
+function pinset(){return '<div class="lg">'+capa('Escolhe o teu código secreto')+'<p class="m">Inventa um código só teu, com 4 números ou mais. <b>Não é o código da escola.</b> Serve para ninguém abrir o quadro no teu telemóvel.</p><input id="p1" type="password" inputmode="numeric" placeholder="O teu código secreto"><input id="p2" type="password" inputmode="numeric" placeholder="Repete o código secreto"><p class="bad" style="font-weight:700">'+esc(MSG)+'</p><button class="b" data-a="pset">Guardar e entrar</button></div>'}
+function pinask(){return '<div class="lg">'+capa('Escreve o teu código secreto')+'<p class="m">'+status()+'</p><p class="m" style="font-size:15px">É o código que <b>tu escolheste</b>, e não o que a escola te enviou.</p><input id="pk" type="password" inputmode="numeric" placeholder="O teu código secreto"><p class="bad" style="font-weight:700">'+esc(MSG)+'</p><button class="b" data-a="pask">Entrar</button><button class="b o" data-a="esq">Esqueci o meu código secreto</button>'+rodf()+'</div>'}
+let TAB='disc',DSEL='',DQ='',RPER='ano';
+const DEFD=['Matemática','Português','Física','Química','Biologia','História','Geografia','Inglês','Francês','Educação Física','Informática','Filosofia','Educação Visual'];
+const SCHD=()=>{if(S&&S.dd&&S.dd.length)return S.dd;if(S)return DEFD.concat(S.dl||[]);try{return JSON.parse(LS('p_dd')||'null')||DEFD}catch(e){return DEFD}};
+const NL=n=>n==null?'—':n,CLS=n=>n==null?'':n>=10?'ok':'bad',NIV=n=>n==null?'':n>=17?'Excelente':n>=14?'Bom':n>=10?'Suficiente':'Negativo';
+const kv=(k,v)=>'<div class="kv"><span class="m">'+k+'</span><span>'+v+'</span></div>';
+const GD=(a,d,t)=>Object.assign({av:'',pr:'',comp:'',f:0,vm:0,prof:''},TS(a,t)[d]||{});
+const DLIST=a=>{const s=new Set(SCHD());[1,2,3].forEach(t=>Object.keys(TS(a,t)).forEach(d=>s.add(d)));['fl','dv','ev'].forEach(k=>(a[k]||[]).forEach(x=>{if(x.s)s.add(x.s)}));return[...s].sort((x,y)=>x.localeCompare(y,'pt'))};
+const ANO=(a,d)=>{const L=[1,2,3].map(t=>GD(a,d,t)),avg=k=>{const v=L.map(g=>g[k]).filter(x=>x!==''&&x!=null).map(Number);return v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length*10)/10:null},ns=L.map(nf);return{av:avg('av'),pr:avg('pr'),comp:avg('comp'),f:L.reduce((s,g)=>s+(+g.f||0),0),vm:L.reduce((s,g)=>s+(g.vm?1:0),0),nf:ns.every(x=>x!=null)?Math.round(ns.reduce((s,x)=>s+x,0)/3*10)/10:null,prof:(L.find(g=>g.prof)||{}).prof||''}};
+function dlist(a){const q=NZ(DQ),all=DLIST(a),L=all.filter(d=>!q||NZ(d).includes(q));return L.map(d=>{const y=ANO(a,d);return '<button class="dbtn" data-a="dsel" data-d="'+esc(d)+'"><span><b>'+esc(d)+'</b><br><small class="m">'+(y.av==null&&y.pr==null&&y.comp==null&&!y.f&&!y.vm?'Ainda sem notas':'Faltas: '+y.f+(y.vm?' · Falta vermelha: '+y.vm:''))+'</small></span><span class="'+CLS(y.nf)+'"><b>'+NL(y.nf)+'</b></span></button>'}).join('')||'<p class="m">'+(all.length?'Nenhuma disciplina com esse nome.':'Ainda não há disciplinas com notas ou faltas.')+'</p>'}
+function detalhe(a,d){const y=ANO(a,d);
+const tri=[1,2,3].map(t=>{const g=GD(a,d,t),n=nf(g),ok=v=>v===''||v==null?null:v;return '<div class="card"><b>'+TN[t-1]+'</b>'+kv('Avaliação',NL(ok(g.av)))+kv('Prova',NL(ok(g.pr)))+kv('Comportamento',NL(ok(g.comp))+(ok(g.comp)!=null?' · '+NIV(+g.comp):''))+kv('Faltas normais',g.f?'<b class="bad">'+g.f+'</b>':'0')+kv('Falta vermelha',g.vm?'<b class="bad">SIM</b>':'Não')+kv('Nota final','<b class="'+CLS(n)+'">'+NL(n)+(n!=null?' · '+(n>=10?'Aprovado':'Reprovado'):'')+'</b>')+(g.prof?'<div class="m" style="font-size:13px;margin-top:4px">Professor: '+esc(g.prof)+'</div>':'')+'</div>'}).join('');
+const fl=(a.fl||[]).filter(x=>x.s===d).slice(-12).reverse().map(x=>F2(x.ts)+(x.k?' · '+x.k+'º tempo':'')+' · '+x.t+'º trim.').join('<br>');
+const ev=(a.ev||[]).filter(x=>x.s===d),evt=ev.reduce((s,x)=>s+x.v,0),dv=(a.dv||[]).filter(x=>x.s===d);
+const tm=((S&&S.tm)||[]).filter(x=>String(x.sala)===String(a.sala)&&x.s===d).slice(0,8).map(x=>F2(x.ts)+' · '+esc(x.m)).join('<br>');
+return '<button class="b o nop" data-a="dback">← Todas as disciplinas</button><h2 style="margin:6px 0">'+esc(d)+'</h2><div class="card">'+kv('Nota final do ano','<b class="'+CLS(y.nf)+'">'+NL(y.nf)+'</b>')+(y.prof?kv('Professor',esc(y.prof)):'')+'</div>'+tri+(fl?'<div class="card"><b>📅 Datas das faltas</b><div style="margin-top:6px">'+fl+'</div></div>':'')+(ev.length||dv.length?'<div class="card"><b>⭐ Avaliação diária</b>'+(ev.length?kv('Pontos (total)',(evt>0?'+':'')+evt):'')+(dv.length?kv('Aulas registadas',dv.length)+kv('Presenças',dv.filter(x=>x.p).length):'')+'</div>':'')+(tm?'<div class="card"><b>📚 O que se deu nas aulas</b><div style="margin-top:6px">'+tm+'</div></div>':'')}
+function resumo(a){const per=RPER,rows=DLIST(a).map(d=>{let av,pr,co,f,vm,n;if(per==='ano'){const y=ANO(a,d);av=y.av;pr=y.pr;co=y.comp;f=y.f;vm=y.vm;n=y.nf}else{const x=GD(a,d,+per),z=v=>v===''||v==null?null:+v;av=z(x.av);pr=z(x.pr);co=z(x.comp);f=+x.f||0;vm=x.vm?1:0;n=nf(x)}return{d:d,av:av,pr:pr,co:co,f:f,vm:vm,n:n}});
+const nA=rows.filter(r=>r.av!=null).length,tf=rows.reduce((s,r)=>s+r.f,0),tv=rows.reduce((s,r)=>s+r.vm,0),m1=v=>v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length*10)/10:null,mc=m1(rows.filter(r=>r.co!=null).map(r=>r.co)),mg=m1(rows.filter(r=>r.n!=null).map(r=>r.n));
+return '<div class="tabs nop">'+[['ano','Ano'],['1','1º trim.'],['2','2º trim.'],['3','3º trim.']].map(x=>'<button class="tab'+(per===x[0]?' on':'')+'" data-a="rper" data-id="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><div class="card"><b>👤 Sobre o meu filho</b>'+kv('Disciplinas avaliadas',nA+' de '+rows.length)+kv('Média das notas finais','<b class="'+CLS(mg)+'">'+NL(mg)+'</b>')+kv('Total de faltas',tf?'<b class="bad">'+tf+'</b>':'0')+kv('Faltas vermelhas',tv?'<b class="bad">'+tv+'</b>':'0')+kv('Comportamento (média)',NL(mc)+(mc!=null?' · '+NIV(mc):''))+'</div><div class="tw"><table><tr><th>Disciplina</th><th>Foi avaliado?</th><th>Avaliação</th><th>Prova</th><th>Comport.</th><th>Faltas</th><th>F. verm.</th><th>Nota final</th></tr>'+(rows.map(r=>'<tr><td>'+esc(r.d)+'</td><td>'+(r.av!=null?'✅ Sim':'⏳ Ainda não')+'</td><td>'+NL(r.av)+'</td><td>'+NL(r.pr)+'</td><td>'+NL(r.co)+'</td><td>'+(r.f?'<b class="bad">'+r.f+'</b>':'0')+'</td><td>'+(r.vm?'<b class="bad">'+r.vm+'</b>':'0')+'</td><td class="'+CLS(r.n)+'"><b>'+NL(r.n)+'</b></td></tr>').join('')||'<tr><td colspan="8" class="m">Sem dados ainda</td></tr>')+'</table></div><p class="m" style="font-size:13px">A nota final do ano só aparece quando os 3 trimestres estão lançados.</p>'}
+function avisos(a){const fl=(a.fl||[]).slice(-10).reverse().map(x=>esc(x.s)+(x.k?' ('+x.k+'º tempo)':'')+' · '+F2(x.ts)).join('<br>'),nt=(a.nt||[]).map(x=>'<div class="'+(x.r?'bad':'')+'" style="margin-top:8px"><small class="m">'+esc(x.t)+'</small><br>'+esc(x.m)+'</div>').join('')||'<span class="m">Sem notificações.</span>';return '<div class="card"><b>🔔 Notificações</b>'+nt+'</div>'+(fl?'<div class="card"><b>📅 Últimas faltas</b><div style="margin-top:6px">'+fl+'</div></div>':'')}
+function mais(a){return '<div class="card nop"><b>📷 Foto do teu filho</b><div style="margin-top:8px"><label class="b s">📁 Galeria<input type="file" accept="image/*" data-ph="1"></label><label class="b s">📷 Câmara<input type="file" accept="image/*" capture="environment" data-ph="1"></label><div id="phs" class="m" style="margin-top:8px;font-weight:700">'+esc(PS)+'</div></div></div><div class="card nop"><button class="b o" data-a="bol">🖨️ Boletim para imprimir</button></div>'+NOVC()+'<div class="card nop"><b>🎨 Cores</b>'+TP()+'</div><div class="card nop"><p class="m" style="font-size:13px">Termo de responsabilidade aceite em '+(LS('p_okd')?new Date(LS('p_okd')).toLocaleDateString('pt-PT'):'—')+'</p><button class="b o" data-a="regras">📜 Ler as regras e os direitos</button><button class="b o" data-a="des">Trocar de filho</button></div>'}
+function boletim(a){const tb=[1,2,3].map(t=>{const o=TS(a,t),ds=Object.keys(o);return '<h3>'+TN[t-1]+'</h3><div class="tw"><table><tr><th>Disciplina</th><th>Professor</th><th>Avaliação</th><th>Prova</th><th>Comport.</th><th>Faltas</th><th>F. vermelha</th><th>Nota final</th></tr>'+(ds.map(d=>{const x=o[d],n=nf(x);return '<tr><td>'+esc(d)+'</td><td>'+esc(x.prof)+'</td><td>'+x.av+'</td><td>'+x.pr+'</td><td>'+x.comp+'</td><td>'+x.f+'</td><td>'+(x.vm?'<b class="bad">SIM</b>':'Não')+'</td><td class="'+CLS(n)+'"><b>'+NL(n)+'</b></td></tr>'}).join('')||'<tr><td colspan="8" class="m">Sem notas ainda</td></tr>')+'</table></div>'}).join('');return '<div class="nop"><button class="b" data-a="pr">🖨️ Imprimir / Guardar PDF</button><button class="b o" data-a="tab" data-id="mais">← Voltar</button></div><h2>Boletim de '+esc(a.nome)+'</h2><p>Turma '+esc(a.turma)+' · Sala '+esc(a.sala)+'</p>'+resumo(a).replace(/<div class="tabs nop">.*?<\/div>/,'')+tb}
+function quadro(a){const m=MG(a);
+const tabs='<div class="tabs nop">'+[['disc','📚 Disciplinas'],['res','👤 Sobre o meu filho'],['avi','🔔 Avisos'],['mais','⚙️ Mais']].map(x=>'<button class="tab'+(TAB===x[0]?' on':'')+'" data-a="tab" data-id="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>';
+let body;if(TAB==='disc')body=DSEL?detalhe(a,DSEL):'<p class="m">Toca na disciplina para ver o quadro do teu filho. Podes também escrever o nome dela.</p><input id="fd" placeholder="Escrever a disciplina" value="'+esc(DQ)+'" style="font-size:17px"><div id="dl">'+dlist(a)+'</div>';else if(TAB==='res')body=resumo(a);else if(TAB==='avi')body=avisos(a);else if(TAB==='bol')body=boletim(a);else body=mais(a);
+return '<header><h1>Quadro do aluno</h1><button class="bk nop" data-a="out">Sair</button></header><main>'+(NEWV?NOVB():'')+(ON?'':'<div class="al">⚠️ Sem ligação: liga os dados móveis ou o Wi-Fi para receber as notas novas. A mostrar os últimos dados.</div>')+
+'<div class="card top">'+(FOTO?'<img class="ph" src="'+FOTO+'" alt="Foto">':'<div class="ph">👤</div>')+'<div><b style="font-size:20px">'+esc(a.nome)+'</b><div>Turma: '+esc(a.turma)+'</div><div>Sala: '+esc(a.sala)+'</div><div class="m">Média geral: <b class="'+CLS(m)+'">'+NL(m)+'</b></div></div></div>'+
+(a.rep?'<div class="al">🔴 REPROVADO por '+esc(a.rep.t||'—')+' em '+esc(a.rep.d)+'</div>':a.apv?'<div class="al ok">✅ APROVADO em '+esc(a.apv.d)+'</div>':'')+tabs+body+'<p class="m nop" style="font-size:12px;text-align:center;margin-top:16px">Versão '+VER+' · '+status()+'</p></main>'}
+function R(){const a=$('app');if(LS('p_ok')!==TVER)a.innerHTML=termos();else if(CF)a.innerHTML=confirmar();else if(!SID||!A)a.innerHTML=conectar();else if(!LS('p_pin'))a.innerHTML=pinset();else if(!UNL)a.innerHTML=pinask();else a.innerHTML=quadro(A)}
+const idle=()=>{const e=document.activeElement;return !e||e.tagName!=='INPUT'};
+function pick(){if(!SID||!S)return;const f=(S.alunos||[]).find(x=>x.id===SID);if(f){const n=(f.nt||[]).length;if(NC>=0&&n>NC&&f.nt[0]){tt('🔔 '+f.nt[0].m);try{if(window.Notification&&Notification.permission==='granted')new Notification('Sistema Hélio',{body:f.nt[0].m})}catch(e){}}NC=n;A=f;LS('p_cache',JSON.stringify(f));LS('p_dd',JSON.stringify(SCHD()));watchFoto(f.id)}else if(SY){SID='';A=null;LS('p_sid',null);LS('p_cache',null);LS('p_pin',null);MSG='Este aluno já não existe. Conecta outra vez.'}}
+async function lerFoto(id){if(!RDY||!id)return;try{const r=await R1(()=>fget('fotos/'+id));FOTO=r&&r.f.f?(r.f.f.stringValue||''):''}catch(e){}}
+function watchFoto(id){lerFoto(id).then(()=>{if(idle())R()})}
+let PS='';
+const ps=m=>{PS=m;tt(m);const e=$('phs');if(e)e.textContent=m};
+function PH(t){const f=t.files[0];if(!A||!f)return;if(!RDY){ps('⚠️ Sem ligação: a foto não pode ser enviada');return}ps('⏳ A preparar a foto...');
+const fin=im=>{try{const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;if(!w||!h)throw 1;const k=Math.min(1,160/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.6);if(u.length<500)throw 2;FOTO=u;R();ps('⏳ A enviar a foto...');fset('fotos/'+A.id,{f:u}).then(()=>ps('✅ Foto guardada no servidor')).catch(e=>ps('❌ Foto não enviada: '+((e&&(e.code||e.message))||'erro')))}catch(x){ps('❌ Erro ao preparar a foto ('+x+')')}};
+const viaR=()=>{const r=new FileReader();r.onerror=()=>ps('❌ Não foi possível ler a foto');r.onload=()=>{const im=new Image();im.onerror=()=>ps('❌ Esta foto não abre. Tenta outra');im.onload=()=>fin(im);im.src=r.result};r.readAsDataURL(f)};
+try{const im=new Image();im.onerror=viaR;im.onload=()=>fin(im);im.src=URL.createObjectURL(f)}catch(e){viaR()}}
+function ligar(f){TAB='disc';DSEL='';DQ='';SID=f.id;A=f;MSG='';LS('p_sid',SID);LS('p_cache',JSON.stringify(f));LS('p_pin',null);UNL=false;NC=(f.nt||[]).length;watchFoto(f.id);R()}
+function desligar(m){CF=null;LS('p_pin',null);LS('p_sid',null);LS('p_cache',null);SID='';A=null;UNL=false;FOTO='';FID='';MODO='codigo';MSG=m||'';R()}
+const AC={tab:d=>{TAB=d.id;DSEL='';window.scrollTo(0,0);R()},dsel:d=>{DSEL=d.d;window.scrollTo(0,0);R()},dback:()=>{DSEL='';R()},rper:d=>{RPER=d.id;R()},bol:()=>{TAB='bol';window.scrollTo(0,0);R()},regras:()=>{LS('p_ok',null);R()},
+tema:d=>{setTema(+d.id);document.querySelectorAll('.dot').forEach(e=>e.classList.toggle('on',e.dataset.id===d.id))},
+acc:async()=>{LS('p_ok',TVER);LS('p_okd',new Date().toISOString());R();try{if(window.Notification&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}try{if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){const m=await navigator.mediaDevices.getUserMedia({video:true});m.getTracks().forEach(t=>t.stop())}}catch(e){}},
+modo:()=>{MODO=MODO==='nome'?'codigo':'nome';MSG='';R()},
+con:()=>{const lk=LKG();if(lk>0){MSG='⏳ Muitas tentativas. Espera '+lk+' segundos.';R();return}if(MODO==='nome'){VN=val('cn');VT=val('ct');if(NZ(VN).length<2){MSG='Escreve o nome do teu filho.';R();return}if(P9(VT).length<9){MSG='Escreve o WhatsApp do professor (9 números).';R();return}}else{VC=val('cd');if(VC.length<4){MSG='Escreve o código da escola.';R();return}}
+TRIED=1;if(!S&&ON&&ND){PEND=0;MSG='O servidor está ligado, mas ainda não tem alunos. Pede à escola para entrar no site dos professores e guardar os alunos.';R();return}if(!S){PEND=1;if(!LIG)conn();MSG='⏳ A ligar ao servidor... vai conectar sozinho quando estiver pronto.';R();return}PEND=0;if(!(S.alunos||[]).length){MSG='O servidor está ligado, mas ainda não tem alunos. Pede à escola para guardar os alunos no site dos professores.';R();return}
+if(MODO==='nome'){const r=achar(VN,VT);if(r.e){LKF();MSG=r.e;R();return}MSG='';CF=r.a;CPN=r.p||'';R()}else{const f=(S.alunos||[]).find(x=>x.pc&&x.pc===VC);if(!f){LKF();MSG='❌ Código errado';R();return}MSG='';CF=f;CPN='';R()}},
+sim:()=>{const f=CF;CF=null;LKO();ligar(f)},
+nao:()=>{CF=null;MSG='Confere o nome e o número e tenta outra vez.';R()},
+re:()=>conn(),
+pset:()=>{const a=val('p1'),b=val('p2');if(a.length<4){MSG='O código precisa de 4 números ou mais.';R();return}if(a!==b){MSG='Os códigos não são iguais.';R();return}LS('p_pin',hs(a));UNL=true;MSG='';R()},
+pask:()=>{const lk=LKG();if(lk>0){MSG='⏳ Muitas tentativas. Espera '+lk+' segundos.';R();return}if(hs(val('pk'))===LS('p_pin')){UNL=true;MSG='';LKO();R()}else{LKF();MSG='❌ Código errado';R()}},
+esq:()=>desligar('Conecta outra vez com o nome do teu filho e o WhatsApp do professor.'),
+des:()=>desligar(''),
+out:()=>{UNL=false;MSG='';R()},
+pr:()=>window.print()};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&AC[t.dataset.a])AC[t.dataset.a](t.dataset)});
+document.addEventListener('input',e=>{if(e.target.id==='fd'){DQ=e.target.value;const el=$('dl');if(el&&A)el.innerHTML=dlist(A)}});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.ph)PH(e.target)});
+const FBK="AIzaSyCS0nuV6D9DAF4emgiI1ZJnZ5McU5yFVgk",DBU='https://firestore.googleapis.com/v1/projects/sistema-helio/databases/(default)/documents/';
+let TOK='',RT=LS('fb_rt')||'',TX=0;
+const ERRO=e=>e&&e.code==='timeout'?'demora demais':(e&&(e.name==='TypeError'||/Failed to fetch|NetworkError|Load failed/i.test(e.message||'')))?(/^https?:/.test(location.protocol)?'sem internet ou bloqueado':'bloqueado neste ficheiro: abre o endereço do site no Chrome'):String((e&&(e.code||e.message))||'erro').slice(0,60);
+async function jf(u,o,ms){const c=new AbortController(),tm=setTimeout(()=>c.abort(),ms||20000);try{const r=await fetch(u,Object.assign({signal:c.signal},o)),j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error((j.error&&j.error.message)||('HTTP '+r.status));e.code=(j.error&&j.error.status)||('http-'+r.status);e.http=r.status;throw e}return j}catch(e){if(e.name==='AbortError'){const x=new Error('demora demais');x.code='timeout';throw x}throw e}finally{clearTimeout(tm)}}
+async function auth(){if(TOK&&Date.now()<TX)return TOK;let j;if(RT){try{j=await jf('https://securetoken.googleapis.com/v1/token?key='+FBK,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(RT)});TOK=j.id_token;RT=j.refresh_token||RT;TX=Date.now()+(+j.expires_in-120)*1000;LS('fb_rt',RT);return TOK}catch(e){RT=''}}
+j=await jf('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FBK,{method:'POST',headers:{'content-type':'application/json'},body:'{"returnSecureToken":true}'});TOK=j.idToken;RT=j.refreshToken;TX=Date.now()+(+j.expiresIn-120)*1000;LS('fb_rt',RT);return TOK}
+const R1=async f=>{try{return await f()}catch(e){if(e.http===401||e.code==='UNAUTHENTICATED'){TOK='';TX=0;return await f()}throw e}};
+const fget=p=>R1(async()=>{const t=await auth();try{const j=await jf(DBU+p,{headers:{authorization:'Bearer '+t}});return{ut:j.updateTime,f:j.fields||{}}}catch(e){if(e.http===404)return null;throw e}});
+const fset=(p,f)=>R1(async()=>{const t=await auth();const b={fields:{}};for(const k in f)b.fields[k]={stringValue:f[k]};const j=await jf(DBU+p+'?updateMask.fieldPaths='+Object.keys(f).join('&updateMask.fieldPaths='),{method:'PATCH',headers:{authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify(b)},25000);return j.updateTime});
+const W=(pr,ms)=>Promise.race([pr,new Promise((_,rj)=>setTimeout(()=>rj(Object.assign(new Error('demora demais'),{code:'timeout'})),ms))]);
+async function lerTudo(){const r=await W(fget('helio/s'),25000);SY=1;if(r&&r.f.d){ND=0;try{S=JSON.parse(r.f.d.stringValue)}catch(x){}}else ND=1;pick();if(SID)await lerFoto(SID)}
+function seguir(){if(PEND&&S){PEND=0;AC.con();return true}return false}
+async function conn(){LIG=true;EM='';if(idle())R();
+try{await W(auth(),25000);RDY=true;await lerTudo();ON=true;EM=''}catch(e){ON=false;EM=ERRO(e)}
+LIG=false;if(!ON&&PEND){PEND=0;MSG='⚠️ Sem ligação ('+EM+'). '+(/^https?:/.test(location.protocol)?'Liga os dados móveis ou o Wi-Fi e toca em Conectar outra vez.':'Este ficheiro está a ser aberto dentro do telemóvel ou do Claude. Abre o endereço do site (github.io) no Chrome.')}if(ON&&!S&&ND&&PEND){PEND=0;MSG='O servidor está ligado, mas ainda não tem alunos. Pede à escola para entrar no site dos professores e guardar os alunos.'}if(ON&&seguir())return;if(idle())R()}
+window.addEventListener('online',()=>{if(SID||TRIED)conn()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!LIG&&(SID||TRIED))conn()});
+setInterval(()=>{if(document.visibilityState==='visible'&&!LIG&&(SID||TRIED))conn()},60000);
+R();if(SID)conn();
+</script>
+</body>
+</html>

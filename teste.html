@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b7a3e">
+<title>Teste de ligação · Sistema Hélio</title>
+<style>
+:root{color-scheme:light dark;--g:#0b7a3e;--bg:#f4f9f5;--t:#13241a;--c:#fff;--r:#d62828}
+@media(prefers-color-scheme:dark){:root{--g:#3ecf7a;--bg:#0e1a12;--t:#e8f3ec;--c:#16241b;--r:#ff6b6b}}
+body{margin:0;font:18px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--t);padding:16px;max-width:640px;margin:0 auto}
+h1{color:var(--g);font-size:24px}p{margin:8px 0}.ok{color:var(--g);font-weight:700}.bad{color:var(--r);font-weight:700}.m{opacity:.7}
+button{width:100%;padding:16px;margin:12px 0;border:0;border-radius:14px;background:var(--g);color:#fff;font-size:18px;font-weight:700}
+.card{background:var(--c);border:2px solid var(--g);border-radius:14px;padding:12px}
+</style>
+</head>
+<body>
+<h1>🔧 Teste de ligação</h1>
+<p class="m">Este ecrã diz onde está o problema. Espera até aparecer "Fim do teste" e manda uma captura.</p>
+<div id="o" class="card"></div>
+<button onclick="run()">🔄 Repetir o teste</button>
+<p class="m" style="font-size:13px">Versão 2026-12-11 · t2</p>
+<script>
+const KEY="AIzaSyCS0nuV6D9DAF4emgiI1ZJnZ5McU5yFVgk",DBU='https://firestore.googleapis.com/v1/projects/sistema-helio/databases/(default)/documents/';
+const o=document.getElementById('o');
+const L=(ok,t)=>{o.innerHTML+='<p class="'+(ok?'ok':'bad')+'">'+(ok?'✅ ':'❌ ')+t+'</p>'};
+const H=t=>{o.innerHTML+='<p>👉 '+t+'</p>'};
+const DICA=(c,m)=>{const s=(c||'')+' '+(m||'');if(/OPERATION_NOT_ALLOWED|ADMIN_ONLY/i.test(s))return 'No Firebase: Segurança > Authentication > Método de login > ativa o login Anónimo.';if(/PERMISSION_DENIED/i.test(s))return 'As regras do Firestore não deixam. Abre Firestore > Regras e publica as regras certas.';if(/API key|API_KEY/i.test(s))return 'A chave do Firebase está errada no ficheiro.';if(/Failed to fetch|NetworkError|Load failed|sem internet/i.test(s))return 'Sem internet, ou a rede está a bloquear o Google. Tenta com outros dados móveis ou com Wi-Fi.';if(/timeout|demorou/i.test(s))return 'A internet está muito lenta. Tenta outra vez, de preferência com Wi-Fi.';return ''};
+async function jf(u,op,ms){const c=new AbortController(),tm=setTimeout(()=>c.abort(),ms||25000);try{const r=await fetch(u,Object.assign({signal:c.signal},op)),j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error((j.error&&j.error.message)||('HTTP '+r.status));e.code=(j.error&&j.error.status)||('http-'+r.status);throw e}return j}catch(e){if(e.name==='AbortError'){const x=new Error('demorou mais de 25 segundos');x.code='timeout';throw x}throw e}finally{clearTimeout(tm)}}
+async function run(){
+o.innerHTML='<p>Endereço: <b>'+(location.host||'(ficheiro no telemóvel)')+'</b></p><p class="m">'+new Date().toLocaleString('pt-PT')+'</p>';
+if(!/^https?:/.test(location.protocol))H('Abriste um ficheiro guardado no telemóvel. Funciona, mas é melhor abrir pelo endereço do site (https://...github.io/...).');
+L(navigator.onLine,'Internet do telemóvel: '+(navigator.onLine?'ligada':'desligada'));
+let tok,t0=Date.now();
+try{const j=await jf('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+KEY,{method:'POST',headers:{'content-type':'application/json'},body:'{"returnSecureToken":true}'});tok=j.idToken;L(true,'Entrada anónima feita ('+(Date.now()-t0)+' ms)')}catch(e){L(false,'Entrada falhou: '+(e.code||e.message));const d=DICA(e.code,e.message);if(d)H(d);return fim()}
+t0=Date.now();
+try{const j=await jf(DBU+'helio/s',{headers:{authorization:'Bearer '+tok}});let a=0,n=0;try{const S=JSON.parse(j.fields.d.stringValue);a=(S.alunos||[]).length;n=(S.pf||[]).length}catch(x){}L(true,'Dados lidos: '+a+' alunos e '+n+' professores ('+(Date.now()-t0)+' ms)')}catch(e){if(/NOT_FOUND|http-404/.test(e.code||'')){L(true,'Servidor ligado, mas ainda SEM dados.');H('Abre o site dos professores, entra com o código de administrador e cria um aluno. Depois repete este teste.')}else{L(false,'Leitura falhou: '+(e.code||e.message));const d=DICA(e.code,e.message);if(d)H(d)}}
+t0=Date.now();
+try{await jf(DBU+'fotos/_teste?updateMask.fieldPaths=f',{method:'PATCH',headers:{authorization:'Bearer '+tok,'content-type':'application/json'},body:JSON.stringify({fields:{f:{stringValue:'ok'}}})});L(true,'Escrita feita ('+(Date.now()-t0)+' ms)')}catch(e){L(false,'Escrita falhou: '+(e.code||e.message));const d=DICA(e.code,e.message);if(d)H(d)}
+fim()}
+function fim(){o.innerHTML+='<p><b>Fim do teste.</b> Manda uma captura deste ecrã.</p>'}
+run();
+</script>
+</body>
+</html>
